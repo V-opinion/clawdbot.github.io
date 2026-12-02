@@ -43,6 +43,62 @@
 <button type="submit" onclick="gtag('event', 'ask_ai_assistant', { 'event_category': 'AI Chat', 'event_label': 'Prompt Submitted' });">
   Send
 </button>
+    <!-- Sample Clickable Questions Section -->
+<section style="max-width: 700px; margin: 24px auto; text-align: left; font-family: Arial, sans-serif;">
+  <h2 style="font-size: 16px; margin-bottom: 10px; color: #cccccc;">Try asking a question:</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+    <button type="button" class="sample-q" onclick="fillPrompt(this.innerText)">
+      What is the Multi-Religion Election System (MRES)?
+    </button>
+    <button type="button" class="sample-q" onclick="fillPrompt(this.innerText)">
+      How does the Faith Representatives Chamber (FRC) work?
+    </button>
+    <button type="button" class="sample-q" onclick="fillPrompt(this.innerText)">
+      How does MRES reform Nordic church elections?
+    </button>
+    <button type="button" class="sample-q" onclick="fillPrompt(this.innerText)">
+      How can MRES help resolve the Israel-Palestine conflict?
+    </button>
+  </div>
+</section>
+
+<style>
+  .sample-q {
+    background-color: #2c2f33;
+    color: #ffffff;
+    border: 1px solid #4f545c;
+    border-radius: 16px;
+    padding: 8px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s;
+  }
+  .sample-q:hover {
+    background-color: #3a3f45;
+  }
+</style>
+
+<script>
+  function fillPrompt(questionText) {
+    // Finds the first text input or textarea on the page
+    const inputField = document.querySelector('textarea, input[type="text"]');
+    if (inputField) {
+      inputField.value = questionText;
+      inputField.focus();
+      // Triggers input event so React/JS frameworks detect the new text
+      inputField.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    // Logs the click in Google Analytics 4
+    if (typeof gtag === 'function') {
+      gtag('event', 'select_sample_question', {
+        'event_category': 'AI Chat',
+        'event_label': questionText
+      });
+    }
+  }
+</script>
+
     <script>
         // Update this URL to your custom domain once DNS propagates
         const WORKER_URL = "https://clawdbot-github-io.multireligionvalsystem.workers.dev";
