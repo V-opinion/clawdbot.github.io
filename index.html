@@ -32,17 +32,69 @@
     <h1>Multi-Religion & Governance AI Assistant</h1>
     <p>Query comparative constitutional laws, electoral engineering, and religious governance frameworks.</p>
     
-    <div id="chat-box">
+       <div id="chat-box">
         <div class="message assistant"><strong>Assistant:</strong> Hello! Ask me anything about multi-religious legal systems or electoral frameworks.</div>
     </div>
     
     <div class="input-group">
-        <input type="text" id="user-input" placeholder="e.g., How does Article 24 work in Lebanon?" onkeydown="if(event.key === 'Enter') sendMessage()">
-        <button id="send-btn" onclick="sendMessage()">Send</button>
+        <input type="text" id="user-input" placeholder="e.g., How does Article 24 work in Lebanon?" onkeydown="if(event.key === 'Enter') handleSend()">
+        <button id="send-btn" onclick="handleSend()">Send</button>
     </div>
-<button type="submit" onclick="gtag('event', 'ask_ai_assistant', { 'event_category': 'AI Chat', 'event_label': 'Prompt Submitted' });">
-  Send
-</button>
+
+    <!-- Sample Clickable Questions -->
+    <div class="sample-questions" style="margin-top: 16px;">
+        <p style="font-size: 14px; color: #cccccc; margin-bottom: 8px;">Try asking a question:</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="sample-q" onclick="askSample(this.innerText)">What is the Multi-Religion Election System (MRES)?</button>
+            <button type="button" class="sample-q" onclick="askSample(this.innerText)">How does the Faith Representatives Chamber (FRC) work?</button>
+            <button type="button" class="sample-q" onclick="askSample(this.innerText)">How does MRES reform Nordic church elections?</button>
+            <button type="button" class="sample-q" onclick="askSample(this.innerText)">How does Article 24 work in Lebanon?</button>
+        </div>
+    </div>
+
+    <style>
+        .sample-q {
+            background-color: #2c2f33;
+            color: #ffffff;
+            border: 1px solid #4f545c;
+            border-radius: 16px;
+            padding: 8px 14px;
+            font-size: 13px;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.2s;
+        }
+        .sample-q:hover {
+            background-color: #3a3f45;
+        }
+    </style>
+
+    <script>
+        function handleSend() {
+            const input = document.getElementById('user-input');
+            if (!input || !input.value.trim()) return;
+
+            // Track prompt submission in Google Analytics 4
+            if (typeof gtag === 'function') {
+                gtag('event', 'ask_ai_assistant', {
+                    'event_category': 'AI Chat',
+                    'event_label': 'Prompt Submitted'
+                });
+            }
+
+            // Call your existing chat function
+            sendMessage();
+        }
+
+        function askSample(questionText) {
+            const input = document.getElementById('user-input');
+            if (input) {
+                input.value = questionText;
+                handleSend();
+            }
+        }
+    </script>
+
     <!-- Sample Clickable Questions Section -->
 <section style="max-width: 700px; margin: 24px auto; text-align: left; font-family: Arial, sans-serif;">
   <h2 style="font-size: 16px; margin-bottom: 10px; color: #cccccc;">Try asking a question:</h2>
