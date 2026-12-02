@@ -40,7 +40,9 @@
         <input type="text" id="user-input" placeholder="e.g., How does Article 24 work in Lebanon?" onkeydown="if(event.key === 'Enter') sendMessage()">
         <button id="send-btn" onclick="sendMessage()">Send</button>
     </div>
-
+<button type="submit" onclick="gtag('event', 'ask_ai_assistant', { 'event_category': 'AI Chat', 'event_label': 'Prompt Submitted' });">
+  Send
+</button>
     <script>
         // Update this URL to your custom domain once DNS propagates
         const WORKER_URL = "https://clawdbot-github-io.multireligionvalsystem.workers.dev";
