@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-22XJ6G2CEE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-22XJ6G2CEE');  
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Religion Governance AI Assistant</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background: #f9f9fb;
+            color: #333;
+        }
+        h1 { font-size: 1.5rem; color: #111; margin-bottom: 0.25rem; }
+        .subtitle { color: #555; margin-top: 0; margin-bottom: 1.25rem; }
+
+        /* --- Starter Chips --- */
+        .starter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .starter-container.hidden {
+            display: none;
+        }
+        .starter-chip {
+            background: #eef2ff;
+            color: #1e3a8a;
+            border: 1px solid #c7d2fe;
+            border-radius: 9999px;
+            padding: 0.45rem 0.9rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        }
+        .starter-chip:hover {
+            background: #e0e7ff;
+            border-color: #818cf8;
+        }
+        .starter-chip:active {
+            transform: scale(0.98);
+        }
+
+        /* --- Chat Box & Messages --- */
+        #chat-box {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            height: 420px;
+            padding: 20px;
+            overflow-y: auto;
+            margin-bottom: 16px;
+        }
+        .message {
+            margin-bottom: 14px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        .user {
+            text-align: right;
+            color: #0066cc;
+        }
+        .assistant {
+            text-align: left;
+            color: #1a1a1a;
+            background: #f8fafc;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .error { color: #d9534f; }
+
+        /* --- Input Bar --- */
+        .input-group { display: flex; gap: 10px; }
+        input[type="text"] {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        #send-btn {
+            padding: 10px 20px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        #send-btn:hover { background: #004999; }
+        #send-btn:disabled { background: #cccccc; cursor: not-allowed; }
+
+        /* --- Expandable Source Cards --- */
+        .sources-wrapper {
+            margin-top: 0.75rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 0.5rem;
+            font-size: 0.85rem;
+            white-space: normal;
+        }
+        .sources-toggle {
+            background: none;
+            border: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.25rem 0;
+        }
+        .sources-toggle:hover { color: #0f172a; }
+        .sources-toggle .chevron {
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+        .sources-toggle[aria-expanded="true"] .chevron {
+            transform: rotate(90deg);
+        }
+        .sources-list {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .sources-list.open {
+            display: grid;
+        }
+        .source-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            padding: 0.6rem 0.75rem;
+        }
+        .source-title {
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.2rem;
+            display: block;
+        }
+        .source-meta {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+        .source-snippet {
+            font-size: 0.78rem;
+            color: #334155;
+            line-height: 1.35;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <h1>Multi-Religion &amp; Governance AI Assistant</h1>
+    <p class="subtitle">Query comparative constitutional laws, electoral engineering, and religious governance frameworks.</p>
+
+    <!-- Consolidated Starter Chips -->
+    <div id="starter-prompts" class="starter-container" aria-label="Suggested questions">
+        <button type="button" class="starter-chip" data-prompt="What is the Multi-Religion Election System (MRES)?">
+            ⚖️ Multi-Religion Election System (MRES)
+        </button>
+        <button type="button" class="starter-chip" data-prompt="How does the Faith Representatives Chamber (FRC) work?">
+            🏛️ Faith Representatives Chamber (FRC)
+        </button>
+        <button type="button" class="starter-chip" data-prompt="How does MRES reform Nordic church elections?">
+            🗳️ Reforming Nordic church elections
+        </button>
+        <button type="button" class="starter-chip" data-prompt="How does Article 24 work in Lebanon?">
+            📜 Lebanon's Article 24
+        </button>
+    </div>
+
+    <div id="chat-box">
+        <div class="message assistant"><strong>Assistant:</strong> Hello! Ask me anything about multi-religious legal systems or electoral frameworks.</div>
+    </div>
+    
+    <div class="input-group">
+        <input type="text" id="user-input" placeholder="e.g., How does Article 24 work in Lebanon?" onkeydown="if(event.key === 'Enter') handleSend()">
+        <button id="send-btn" onclick="handleSend()">Send</button>
+    </div>
+
+    <script>
+        // Replace with your actual Cloudflare Worker endpoint URL if different
+        const API_URL = "/api/chat";
+
+        const chatBox = document.getElementById("chat-box");
+        const userInput = document.getElementById("user-input");
+        const sendBtn = document.getElementById("send-btn");
+        const starterContainer = document.getElementById("starter-prompts");
+
+        // --- 1. Starter Chips Handler ---
+        if (starterContainer) {
+            starterContainer.addEventListener("click", (e) => {
+                const chip = e.target.closest(".starter-chip");
+                if (!chip) return;
+                userInput.value = chip.getAttribute("data-prompt");
+                handleSend();
+            });
+        }
+
+        // --- 2. Expandable Source Cards Builder ---
+        function createSourcesElement(sources) {
+            if (!Array.isArray(sources) || sources.length === 0) return null;
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "sources-wrapper";
+
+            const toggleBtn = document.createElement("button");
+            toggleBtn.type = "button";
+            toggleBtn.className = "sources-toggle";
+            toggleBtn.setAttribute("aria-expanded", "false");
+            toggleBtn.innerHTML = `<span class="chevron">▶</span> 📄 Sources (${sources.length})`;
+
+            const list = document.createElement("div");
+            list.className = "sources-list";
+
+            sources.forEach((src) => {
+                const card = document.createElement("div");
+                card.className = "source-card";
+
+                const title = document.createElement("span");
+                title.className = "source-title";
+                title.textContent = src.title || src.document || "Indexed Document";
+
+                const meta = document.createElement("span");
+                meta.className = "source-meta";
+                const metaParts = [];
+                if (src.section) metaParts.push(src.section);
+                if (src.country) metaParts.push(src.country);
+                if (typeof src.score === "number") metaParts.push(`Relevance: ${Math.round(src.score * 100)}%`);
+                meta.textContent = metaParts.join(" • ");
+
+                const snippet = document.createElement("p");
+                snippet.className = "source-snippet";
+                snippet.textContent = src.snippet || src.text || "";
+
+                card.append(title, meta, snippet);
+                list.appendChild(card);
+            });
+
+            toggleBtn.addEventListener("click", () => {
+                const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+                toggleBtn.setAttribute("aria-expanded", String(!isExpanded));
+                list.classList.toggle("open", !isExpanded);
+            });
+
+            wrapper.append(toggleBtn, list);
+            return wrapper;
+        }
+
+        // --- 3. Message Rendering & Send Handler ---
+        function appendMessage(role, text, sources = []) {
+            const msgDiv = document.createElement("div");
+            msgDiv.className = `message ${role}`;
+
+            if (role === "user") {
+                msgDiv.innerHTML = `<strong>You:</strong> ${escapeHtml(text)}`;
+            } else if (role === "assistant") {
