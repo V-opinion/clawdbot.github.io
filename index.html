@@ -257,6 +257,16 @@
                 card.append(title, meta, snippet);
                 list.appendChild(card);
             });
+const response = await fetch("/api/chat", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    message: query,
+    question: query,
+    query: query,
+    prompt: query
+  })
+});
 
             toggleBtn.addEventListener("click", () => {
                 const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
