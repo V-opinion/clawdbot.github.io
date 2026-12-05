@@ -175,6 +175,94 @@
             <button type="button" class="sample-q" onclick="askSample(this.innerText)">How does Article 24 work in Lebanon?</button>
         </div>
     </div>
+// --- 1. Starter Chips Handler ---
+document.addEventListener("DOMContentLoaded", () => {
+  const starterContainer = document.getElementById("starter-prompts");
+  // Update these selectors to match your existing input and form IDs
+  const chatInput = document.querySelector("#chat-input, textarea, input[type='text']");
+  const chatForm = document.querySelector("#chat-form, form");
+
+  if (starterContainer && chatInput) {
+    starterContainer.addEventListener("click", (e) => {
+      const chip = e.target.closest(".starter-chip");
+      if (!chip) return;
+
+      const promptText = chip.getAttribute("data-prompt");
+      chatInput.value = promptText;
+      starterContainer.classList.add("hidden");
+
+      // Submit automatically if wrapped in a form, otherwise trigger your send function
+      if (chatForm) {
+        chatForm.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+      } else if (typeof sendMessage === "function") {
+        sendMessage(promptText);
+      }
+    });
+
+    // Also hide starter chips if the user types and submits manually
+    if (chatForm) {
+      chatForm.addEventListener("submit", () => {
+        starterContainer.classList.add("hidden");
+      });
+    }
+  }
+});
+
+// --- 2. Expandable Source Cards Builder ---
+/**
+ * Call this when appending an AI message bubble.
+ * @param {Array} sources - Array of Vectorize matches, e.g.:
+ *   [{ title: "Constitutional Framework", section: "Art. 24", snippet: "...", score: 0.89 }]
+ * @returns {HTMLElement|null}
+ */
+function createSourcesElement(sources) {
+  if (!Array.isArray(sources) || sources.length === 0) return null;
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "sources-wrapper";
+
+  const toggleBtn = document.createElement("button");
+  toggleBtn.type = "button";
+  toggleBtn.className = "sources-toggle";
+  toggleBtn.setAttribute("aria-expanded", "false");
+  toggleBtn.innerHTML = `<span class="chevron">▶</span> 📄 Sources (${sources.length})`;
+
+  const list = document.createElement("div");
+  list.className = "sources-list";
+
+  sources.forEach((src) => {
+    const card = document.createElement("div");
+    card.className = "source-card";
+
+    const title = document.createElement("span");
+    title.className = "source-title";
+    title.textContent = src.title || src.document || "Indexed Document";
+
+    const meta = document.createElement("span");
+    meta.className = "source-meta";
+    const metaParts = [];
+    if (src.section) metaParts.push(src.section);
+    if (src.country) metaParts.push(src.country);
+    if (typeof src.score === "number") metaParts.push(`Relevance: ${Math.round(src.score * 100)}%`);
+    meta.textContent = metaParts.join(" • ");
+
+    const snippet = document.createElement("p");
+    snippet.className = "source-snippet";
+    snippet.textContent = src.snippet || src.text || "";
+
+    card.append(title, meta, snippet);
+    list.appendChild(card);
+  });
+
+  toggleBtn.addEventListener("click", () => {
+    const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+    toggleBtn.setAttribute("aria-expanded", String(!isExpanded));
+    list.classList.toggle("open", !isExpanded);
+  });
+
+  wrapper.append(toggleBtn, list);
+  return wrapper;
+}
 
     <style>
         .sample-q {
