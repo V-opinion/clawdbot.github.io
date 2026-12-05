@@ -13,6 +13,115 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Multi-Religion Governance AI Assistant</title>
+    /* --- Starter Chips --- */
+.starter-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  transition: opacity 0.2s ease;
+}
+
+.starter-container.hidden {
+  display: none;
+}
+
+.starter-chip {
+  background: #f3f4f6;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+  border-radius: 9999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.starter-chip:hover {
+  background: #e5e7eb;
+  border-color: #9ca3af;
+}
+
+.starter-chip:active {
+  transform: scale(0.98);
+}
+
+/* --- Expandable Source Cards --- */
+.sources-wrapper {
+  margin-top: 0.75rem;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.sources-toggle {
+  background: none;
+  border: none;
+  color: #4b5563;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0;
+}
+
+.sources-toggle:hover {
+  color: #111827;
+}
+
+.sources-toggle .chevron {
+  transition: transform 0.2s ease;
+}
+
+.sources-toggle[aria-expanded="true"] .chevron {
+  transform: rotate(90deg);
+}
+
+.sources-list {
+  display: none;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.sources-list.open {
+  display: grid;
+}
+
+.source-card {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+}
+
+.source-title {
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.2rem;
+  display: block;
+}
+
+.source-meta {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.source-snippet {
+  font-size: 0.78rem;
+  color: #374151;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
     <style>
         body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f9f9fb; color: #333; }
         h1 { font-size: 1.5rem; color: #111; }
