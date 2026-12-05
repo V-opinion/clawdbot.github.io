@@ -1,10 +1,4 @@
 import fetch from "node-fetch";
-body: JSON.stringify({
-  message: query,
-  question: query,
-  query: query,
-  prompt: query
-})
 import * as cheerio from "cheerio";
 
 const WORKER_INGEST_URL = "https://ai-assistant.multireligionvalsystem.eu.org/api/ingest";
