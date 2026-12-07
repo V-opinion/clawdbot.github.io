@@ -259,15 +259,42 @@
                 card.append(title, meta, snippet);
                 list.appendChild(card);
             });
-const response = await fetch("/api/chat", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    message: query,
-    question: query,
-    query: query,
-    prompt: query
-  })
+const response = await fetch('/api/chat', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ message: userMessage })
+});
+
+const reader = response.body.getReader();
+const decoder = new TextDecoder();
+let buffer = '';
+let fullAnswer = '';
+
+while (true) {
+  const { done, value } = await reader.read();
+  if (done) break;
+
+  buffer += decoder.decode(value, { stream: true });
+  const lines = buffer.split('\n');
+  buffer = lines.pop(); // keep incomplete line in buffer
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('data: ') || trimmed === 'data: [DONE]') continue;
+
+    try {
+      const json = JSON.parse(trimmed.slice(6));
+      const content = json.choices?.[0]?.delta?.content;
+      if (content) {
+        fullAnswer += content;
+        // Update your chat bubble DOM element here with fullAnswer
+      }
+    } catch (e) {
+      // Ignore partial JSON chunks
+    }
+  }
+}
+
 });
 
             toggleBtn.addEventListener("click", () => {
