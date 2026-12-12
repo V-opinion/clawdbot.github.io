@@ -333,3 +333,149 @@
             border: none;
             border-radius: 8px;
             font-size: 0.95rem;
+             }
+    </style>
+</head>
+<body>
+    <h1>Multi-Religion &amp; Governance AI Assistant</h1>
+    <p class="subtitle">Query comparative constitutional laws, electoral engineering, and religious governance frameworks.</p>
+
+    <!-- Consolidated Starter Chips -->
+    <div id="starter-prompts" class="starter-container" aria-label="Suggested questions">
+        <button type="button" class="starter-chip" data-prompt="What is the Multi-Religion Election System (MRES)?">
+            ⚖️ Multi-Religion Election System (MRES)
+        </button>
+        <button type="button" class="starter-chip" data-prompt="How does the Faith Representatives Chamber (FRC) work?">
+            🏛️ Faith Representatives Chamber (FRC)
+        </button>
+        <button type="button" class="starter-chip" data-prompt="How does MRES reform Nordic church elections?">
+            🗳️ Reforming Nordic church elections
+        </button>
+        <button type="button" class="starter-chip" data-prompt="How does Article 24 work in Lebanon?">
+            📜 Lebanon's Article 24
+        </button>
+    </div>
+
+    <div id="chat-box">
+        <div class="message assistant"><strong>Assistant:</strong> Hello! Ask me anything about multi-religious legal systems or electoral frameworks.</div>
+    </div>
+    
+    <div class="input-group">
+        <input type="text" id="user-input" placeholder="e.g., How does Article 24 work in Lebanon?" onkeydown="if(event.key === 'Enter') handleSend()">
+        <button id="send-btn" onclick="handleSend()">Send</button>
+    </div>
+
+    <script>
+        // Replace with your actual Cloudflare Worker endpoint URL if different
+        const API_URL = "/api/chat";
+
+        const chatBox = document.getElementById("chat-box");
+        const userInput = document.getElementById("user-input");
+        const sendBtn = document.getElementById("send-btn");
+        const starterContainer = document.getElementById("starter-prompts");
+
+        // --- 1. Starter Chips Handler ---
+        if (starterContainer) {
+            starterContainer.addEventListener("click", (e) => {
+                const chip = e.target.closest(".starter-chip");
+                if (!chip) return;
+                userInput.value = chip.getAttribute("data-prompt");
+                handleSend();
+            });
+        }
+
+        // --- 2. Expandable Source Cards Builder ---
+        function createSourcesElement(sources) {
+            if (!Array.isArray(sources) || sources.length === 0) return null;
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "sources-wrapper";
+
+            const toggleBtn = document.createElement("button");
+            toggleBtn.type = "button";
+            toggleBtn.className = "sources-toggle";
+            toggleBtn.setAttribute("aria-expanded", "false");
+            toggleBtn.innerHTML = `<span class="chevron">▶</span> 📄 Sources (${sources.length})`;
+
+            const list = document.createElement("div");
+            list.className = "sources-list";
+
+            sources.forEach((src) => {
+                const card = document.createElement("div");
+                card.className = "source-card";
+
+                const title = document.createElement("span");
+                title.className = "source-title";
+                title.textContent = src.title || src.document || "Indexed Document";
+
+                const meta = document.createElement("span");
+                meta.className = "source-meta";
+                const metaParts = [];
+                if (src.section) metaParts.push(src.section);
+                if (src.country) metaParts.push(src.country);
+                if (typeof src.score === "number") metaParts.push(`Relevance: ${Math.round(src.score * 100)}%`);
+                meta.textContent = metaParts.join(" • ");
+
+                const snippet = document.createElement("p");
+                snippet.className = "source-snippet";
+                snippet.textContent = src.snippet || src.text || "";
+
+                card.append(title, meta, snippet);
+                list.appendChild(card);
+            });
+const response = await fetch('/api/chat', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ message: userMessage })
+});
+
+const reader = response.body.getReader();
+const decoder = new TextDecoder();
+let buffer = '';
+let fullAnswer = '';
+
+while (true) {
+  const { done, value } = await reader.read();
+  if (done) break;
+
+  buffer += decoder.decode(value, { stream: true });
+  const lines = buffer.split('\n');
+  buffer = lines.pop(); // keep incomplete line in buffer
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('data: ') || trimmed === 'data: [DONE]') continue;
+
+    try {
+      const json = JSON.parse(trimmed.slice(6));
+      const content = json.choices?.[0]?.delta?.content;
+      if (content) {
+        fullAnswer += content;
+        // Update your chat bubble DOM element here with fullAnswer
+      }
+    } catch (e) {
+      // Ignore partial JSON chunks
+    }
+  }
+}
+
+});
+
+            toggleBtn.addEventListener("click", () => {
+                const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+                toggleBtn.setAttribute("aria-expanded", String(!isExpanded));
+                list.classList.toggle("open", !isExpanded);
+            });
+
+            wrapper.append(toggleBtn, list);
+            return wrapper;
+        }
+
+        // --- 3. Message Rendering & Send Handler ---
+        function appendMessage(role, text, sources = []) {
+            const msgDiv = document.createElement("div");
+            msgDiv.className = `message ${role}`;
+
+            if (role === "user") {
+                msgDiv.innerHTML = `<strong>You:</strong> ${escapeHtml(text)}`;
+            } else if (role === "assistant") {
